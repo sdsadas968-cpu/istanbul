@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AŞKIM İSTANBULA NE ZAMAN GELECEK</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          #f0e6ff 0%,
+          #ffe6f0 50%,
+          #e6f0ff 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .card {
+        background: white;
+        border-radius: 28px;
+        padding: 2.5rem 2rem;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 12px 48px rgba(160, 80, 220, 0.18);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mascot {
+        font-size: 90px;
+        display: block;
+        margin-bottom: 0.5rem;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        color: #7c3aed;
+        margin-bottom: 0.4rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+        color: #a78bfa;
+        font-weight: 600;
+        margin-bottom: 2rem;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .opt-btn {
+        padding: 0.9rem 1.2rem;
+        border-radius: 14px;
+        border: 2.5px solid #e9d5ff;
+        background: #faf5ff;
+        color: #6d28d9;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: "Nunito", sans-serif;
+        text-align: left;
+      }
+
+      .opt-btn:hover {
+        background: #ede9fe;
+        border-color: #c4b5fd;
+        transform: scale(1.02);
+      }
+
+      .opt-btn.winner {
+        background: #7c3aed;
+        color: white;
+        border-color: #7c3aed;
+      }
+
+      .opt-btn.winner:hover {
+        background: #6d28d9;
+        border-color: #6d28d9;
+      }
+
+      /* Reaction overlay */
+      #reaction {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: white;
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        padding: 2rem;
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      #reaction.show {
+        display: flex;
+      }
+
+      .reaction-emoji {
+        font-size: 96px;
+        margin-bottom: 1rem;
+        animation: wiggle 0.5s infinite alternate;
+      }
+
+      @keyframes wiggle {
+        from {
+          transform: rotate(-8deg) scale(1);
+        }
+        to {
+          transform: rotate(8deg) scale(1.1);
+        }
+      }
+
+      .reaction-title {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: #7c3aed;
+        margin-bottom: 0.6rem;
+      }
+
+      .reaction-msg {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #6b7280;
+        margin-bottom: 1.8rem;
+        line-height: 1.6;
+        white-space: pre-line;
+      }
+
+      .back-btn {
+        padding: 0.75rem 1.8rem;
+        background: #f3f4f6;
+        border: none;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        color: #374151;
+        font-family: "Nunito", sans-serif;
+        transition: background 0.15s;
+      }
+
+      .back-btn:hover {
+        background: #e5e7eb;
+      }
+
+      /* Celebration screen */
+      #celebration {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #7c3aed, #ec4899);
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      #celebration.show {
+        display: flex;
+      }
+
+      .cel-emoji {
+        font-size: 86px;
+        animation: spinBounce 1s infinite;
+      }
+
+      @keyframes spinBounce {
+        0% {
+          transform: rotate(0deg) scale(1);
+        }
+        50% {
+          transform: rotate(180deg) scale(1.25);
+        }
+        100% {
+          transform: rotate(360deg) scale(1);
+        }
+      }
+
+      .cel-title {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: white;
+        margin: 0.8rem 0 0.5rem;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .cel-msg {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 700;
+        line-height: 1.7;
+      }
+
+      /* Confetti */
+      .confetti-piece {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        top: -20px;
+        animation: fall linear forwards;
+        z-index: 999;
+        border-radius: 2px;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="mascot">🥺</span>
+      <h1>İstanbul'a ne zaman geliyorsun?</h1>
+      <p class="subtitle">Sadece sormak istedim... öyle...</p>
+
+      <div class="options" id="options">
+        <button class="opt-btn winner" onclick="celebrate()">
+          🚀 Şu an — yoldayım!
+        </button>
+        <button class="opt-btn" onclick="react('bugün')">📅 Bugün</button>
+        <button class="opt-btn" onclick="react('yarın')">😤 Yarın</button>
+        <button class="opt-btn" onclick="react('haftaya')">😒 Haftaya</button>
+        <button class="opt-btn" onclick="react('1ay')">😠 1 ay sonra</button>
+        <button class="opt-btn" onclick="react('1yil')">🤬 1 yıl sonra</button>
+        <button class="opt-btn" onclick="react('10yil')">
+          💀 10 yıl sonra
+        </button>
+      </div>
+
+      <div id="reaction">
+        <div class="reaction-emoji" id="r-emoji">😤</div>
+        <div class="reaction-title" id="r-title">Yani öyle mi?</div>
+        <div class="reaction-msg" id="r-msg">...</div>
+        <button class="back-btn" onclick="goBack()">← Tekrar seç</button>
+      </div>
+
+      <div id="celebration">
+        <div class="cel-emoji">🎉</div>
+        <div class="cel-title">YAY!! 🥳</div>
+        <div class="cel-msg">
+          BEKLE ORADA DUR<br />Koşarak geliyorum!! 💜<br /><br />Seni çok
+          özledim 🥺
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const reactions = {
+        bugün: {
+          emoji: "😤",
+          title: "Bugün mü??",
+          msg: "ŞU AN değil de... bugün...\nAnladım...\n\nBU KABUL EDİLEMEZ. 🙃",
+        },
+        yarın: {
+          emoji: "😒",
+          title: "Yarın... YARIN?!?!?!",
+          msg: '"Yarın" diyorsun ve ben\nnasıl bekleyeceğim?\n\nSaydım: tam 24 saat.\nYuh yani 😤',
+        },
+        haftaya: {
+          emoji: "🤦",
+          title: "Haftaya diyorsun...",
+          msg: "Haftaya. Ha. 7 gün.\n\nBen 7 günde 3 yıl yaşlanıyorum\nbiliyor musun?? 😭",
+        },
+        "1ay": {
+          emoji: "😡",
+          title: "Bir AYYYY??!",
+          msg: '30 gün. 720 saat. 43.200 dakika.\n\nBen her gün seni düşünürken\nsen "1 ay sonra" diyorsun.\nTAMAM ANLADIM AŞKIM... 😭😭',
+        },
+        "1yil": {
+          emoji: "🤬",
+          title: "Bir YIL SONRA!!",
+          msg: "Sakin oluyorum.\nSakin olmaya çalışıyorum.\n\nOLAMIYORUM.\nBir yıl mı??\nAŞKIIIIIIIIM!! 💢😤",
+        },
+        "10yil": {
+          emoji: "💀",
+          title: "YOK ARTIK!!",
+          msg: "10 yıl sonra!! On yıl!!\n\nO zaman ikimiz de yaşlı dede ve\nnene olmuş oluruz valla.\n\nÖLÜRÜM 😭😭",
+        },
+      };
+
+      function react(key) {
+        const r = reactions[key];
+        document.getElementById("r-emoji").textContent = r.emoji;
+        document.getElementById("r-title").textContent = r.title;
+        document.getElementById("r-msg").textContent = r.msg;
+        document.getElementById("reaction").classList.add("show");
+      }
+
+      function goBack() {
+        document.getElementById("reaction").classList.remove("show");
+      }
+
+      function celebrate() {
+        document.getElementById("celebration").classList.add("show");
+        spawnConfetti();
+      }
+
+      function spawnConfetti() {
+        const colors = [
+          "#7c3aed",
+          "#ec4899",
+          "#f59e0b",
+          "#10b981",
+          "#3b82f6",
+          "#ef4444",
+          "#f472b6",
+          "#fbbf24",
+        ];
+        for (let i = 0; i < 80; i++) {
+          setTimeout(() => {
+            const p = document.createElement("div");
+            p.className = "confetti-piece";
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+            p.style.animationDuration = 1.5 + Math.random() * 2.5 + "s";
+            p.style.animationDelay = Math.random() * 0.8 + "s";
+            const size = 6 + Math.random() * 10 + "px";
+            p.style.width = size;
+            p.style.height = size;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
+          }, i * 35);
+        }
+      }
+    </script>
+  </body>
+</html>
